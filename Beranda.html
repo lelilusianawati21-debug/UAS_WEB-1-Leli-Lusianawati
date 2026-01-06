@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aplikasi Simpan Pinjam</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', Tahoma, sans-serif;
+        background: #f4f6f9;
+        color: #333;
+    }
+    
+    header {
+        background: linear-gradient(135deg, #2c7be5, #6ea8fe);
+        color: white;
+        padding: 50px 20px 80px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+  }
+
+    .logo {
+        position: absolute;
+        top: 20px;
+        left: 30px;
+        width: 65px;
+        background: white;
+        padding: 8px;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+    header h1 {
+        margin: 0;
+        font-size: 34px;
+        font-weight: bold;
+        letter-spacing: 1px;
+  }
+    header p {
+        margin-top: 10px;
+        font-size: 16px;
+        opacity: 0.95;
+   }
+    header::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        background: white;
+        border-top-left-radius: 100% 100%;
+        border-top-right-radius: 100% 100%;
+    }
+
+    nav {
+        background: linear-gradient(135deg, #2c7be5, #6ea8fe);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+    }
+    nav ul {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        margin: 0;
+        padding: 10px 0;
+    }
+    nav ul li a {
+        color: white;
+        padding: 12px 22px;
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 30px;
+        transition: all 0.3s ease;
+        position: relative;
+    }
+    nav ul li a.active {
+        background: white;
+        color: #2c7be5;
+    }
+    nav ul li a:hover {
+        background: rgba(255,255,255,0.25);
+        transform: translateY(-2px);
+    }
+    nav ul li a::after {
+        content: "";
+        position: absolute;
+        width: 0;
+        height: 3px;
+        background: white;
+        bottom: 5px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-radius: 5px;
+        transition: width 0.3s ease;
+    }
+    nav ul li a:hover::after {
+        width: 50%;
+    }
+
+    .demo {
+        background: white;
+        color: black;
+        padding: 70px 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+    }
+    .demo-text {
+        max-width: 500px;
+    }
+    .demo-text h1 {
+        font-size: 36px;
+        margin-bottom: 15px;
+    }
+    .demo-text p {
+        font-size: 16px;
+        line-height: 1.8;
+    }
+    .demo img {
+        width: 40%;
+        border-radius: 20px;
+    }
+
+    .section {
+        padding: 60px 40px;
+        max-width: 1100px;
+        margin: auto;
+    }
+    .section h2 {
+        text-align: center;
+        margin-bottom: 40px;
+        color: #2c7be5;
+    }
+
+    .info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 25px;
+    }
+    .info-box {
+        background: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    .info-box h3 {
+        margin-bottom: 10px;
+        color: #2c7be5;
+    }
+
+    .steps {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    .step {
+        background: white;
+        padding: 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        display: flex;
+        gap: 15px;
+    }
+    .step span {
+        background: #2c7be5;
+        color: white;
+        min-width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+    }
+
+    .about {
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    }
+    .about ul {
+        line-height: 1.9;
+    }
+
+
+    footer {
+        text-align: center;
+        padding: 20px;
+        color: black;
+    }
+
+    /* Responsif untuk layar kecil */
+    @media (max-width: 768px) {
+        .demo {
+            flex-direction: column;
+            text-align: center;
+        }
+        .demo img {
+            width: 80%;
+        }
+        .logo {
+            position: static;
+            transform: none;
+            margin-bottom: 10px;
+        }
+    }
+</style>
+</head>
+<body>
+
+    <header>
+        <img src="koperasi_indonesia_new-removebg-preview.png" alt="logo koperasi" class="logo">
+        <h1>Aplikasi Simpan Pinjam</h1>
+        <p>Koperasi Simpan Pinjam Terpercaya</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="Beranda.html" class="active">Beranda</a></li>
+            <li><a href="Login.html">Login</a></li>
+            <li><a href="Profil.html">Profil</a></li>
+            <li><a href="Transaksi.html">Transaksi</a></li>
+        </ul>
+    </nav>
+
+<section class="demo">
+    <div class="demo-text">
+        <h1>Solusi keuangan simpan pinjam ada disini!!</h1>
+        <p>
+            Simpan pinjam dengan bunga ringan, proses cepat, dan pelayanan yang bersahabat.
+            Bergabunglah bersama kami dan rasakan kemudahan menabung serta meminjam secara 
+            <strong>mudah, aman, cepat dan terpercaya</strong>  
+            untuk kebutuhan finansial Anda.
+        </p>
+    </div>
+    <img src="foto koprasi.jpg" alt="Simpan Pinjam">
+</section>
+
+<section class="section">
+    <h2>Mengapa anda harus Memilih Aplikasi Ini?</h2>
+    <div class="info">
+        <div class="info-box">
+            <h3>Mudah Digunakan</h3>
+            <p>Tampilan sederhana dan ramah untuk semua pengguna.</p>
+        </div>
+        <div class="info-box">
+            <h3>Aman</h3>
+            <p>Data anggota terlindungi dengan sistem login.</p>
+        </div>
+        <div class="info-box">
+            <h3>Transparan</h3>
+            <p>Seluruh transaksi tercatat jelas dan rapi.</p>
+        </div>
+        <div class="info-box">
+            <h3>Efisien</h3>
+            <p>Menghemat waktu dan mengurangi kesalahan manual.</p>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Cara Menggunakan Aplikasi</h2>
+    <div class="steps">
+        <div class="step">
+            <span>1</span>
+            <div>
+                <h4>Login Akun</h4>
+                <p>Masuk menggunakan username dan password terdaftar.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span>2</span>
+            <div>
+                <h4>Lengkapi Profil</h4>
+                <p>Isi data anggota agar transaksi valid.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span>3</span>
+            <div>
+                <h4>Kelola Simpanan</h4>
+                <p>Catat simpanan pokok, wajib, dan sukarela.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span>4</span>
+            <div>
+                <h4>Ajukan Pinjaman</h4>
+                <p>Ajukan pinjaman sesuai kebutuhan.</p>
+            </div>
+        </div>
+        <div class="step">
+            <span>5</span>
+            <div>
+                <h4>Bayar Angsuran</h4>
+                <p>Pantau dan bayar angsuran tepat waktu.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Tentang Aplikasi Simpan Pinjam</h2>
+    <div class="about">
+        <ul>
+            <li>Mencatat seluruh transaksi simpan dan pinjam secara digital</li>
+            <li>Meningkatkan transparansi dan kepercayaan anggota</li>
+            <li>Mendukung pengelolaan keuangan koperasi yang profesional</li>
+            <li>Cocok untuk koperasi sekolah, desa, dan organisasi</li>
+        </ul>
+    </div>
+</section>
+
+<footer>
+    © 2025 Aplikasi Simpan Pinjam 
+</footer>
+
+</body>
+</html>

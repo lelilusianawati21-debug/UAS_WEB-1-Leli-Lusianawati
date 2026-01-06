@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Aplikasi Simpan Pinjam</title>
+    <style>
+
+        body {
+            margin: 0;
+            font-family: Arial, Helvetica, sans-serif;
+            background: linear-gradient(to right, #4facfe, #00f2fe);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-container {
+            background: #fff;
+            width: 350px;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        p {
+            text-align: center;
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 15px;
+            color: black;
+            font-size: 13px;
+        }
+
+        .footer a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    
+
+    </style>
+</head>
+<body>
+
+ <div class="main-content">
+    <div class="login-container">
+    <h2>Login Nasabah</h2>
+    <p>Silahkan masuk untuk mengelola Simpanan dan Pinjaman anda</p>
+
+    <form onsubmit="return login()">
+        <label>Username</label>
+        <input type="text" id="username" placeholder="Masukkan username">
+
+        <label>Password</label>
+        <input type="password" id="password" placeholder="Masukkan password">
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="error" id="errorMsg"></div>
+
+    <div class="footer">
+        Belum punya akun? <a href="#">Daftar</a>
+    </div>
+</div>
+</div>
+
+<script>
+    function login() {
+        const username = document.getElementById("username").value;
+        const password = document.getElementById("password").value;
+        const errorMsg = document.getElementById("errorMsg");
+
+        // akun dummy
+        const userBenar = "leli";
+        const passBenar = "211";
+
+        if (username === "" || password === "") {
+            errorMsg.innerHTML = "Username dan password harus diisi!";
+            return false;
+        }
+
+        if (username === userBenar && password === passBenar) {
+            alert("Login berhasil!");
+            window.location.href = "beranda.html"; // arahkan ke beranda
+            return false;
+        } else {
+            errorMsg.innerHTML = "Username atau password salah!";
+            return false;
+        }
+    }
+</script>
+
+<footer>
+    <p>© 2025 Aplikasi Simpan Pinjam</p>
+</footer>
+
+</body>
+</html>
